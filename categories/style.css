@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg-main: #f8f3eb;
+  --bg-soft: #efe3d3;
+
+  --card: #fffaf3;
+
+  --brown: #8b5e3c;
+  --brown-dark: #5e3d2c;
+
+  --creme: #fdf6ec;
+  --gold: #c89b6d;
+
+  --text: #3e2a1f;
+  --text-light: #7a6758;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--bg-main);
+  color:var(--text);
+}
+
+/* NAVBAR */
+
+.navbar{
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:fixed;
+  top:0;
+  z-index:1000;
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(10px);
+}
+
+.logo{
+  font-size:2rem;
+  font-weight:700;
+  color:var(--brown-dark);
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--brown-dark);
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.slider{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:-2;
+}
+
+.slider img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:1s;
+}
+
+.slider img.active{
+  opacity:1;
+}
+
+.hero-overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.35);
+  z-index:-1;
+}
+
+.hero-content{
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.2rem;
+  margin-bottom:30px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.hero-buttons a{
+  padding:14px 30px;
+  background:var(--creme);
+  color:var(--brown-dark);
+  text-decoration:none;
+  border-radius:50px;
+  transition:.3s;
+  font-weight:600;
+}
+
+.hero-buttons a:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* GAMES */
+
+.games-preview{
+  padding:100px 8%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.game-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.game-box img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.game-box:hover img{
+  transform:scale(1.1);
+}
+
+.game-info{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:20px;
+  background:linear-gradient(transparent,rgba(0,0,0,0.8));
+  color:white;
+  font-size:1.2rem;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--brown-dark);
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+
+/* =========================
+      GAME CARDS PREMIUM
+========================= */
+
+.games-section{
+    padding:120px 8%;
+  }
+  
+  .section-heading{
+    text-align:center;
+    margin-bottom:60px;
+  }
+  
+  .section-heading h2{
+    font-size:3rem;
+    color:#5e3d2c;
+    font-family:'Playfair Display',serif;
+  }
+  
+  .section-heading p{
+    margin-top:10px;
+    color:#7a6758;
+    font-size:1rem;
+  }
+  
+  /* GRID */
+  
+  .games-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+  }
+  
+  /* CARD */
+  
+  .game-card{
+    background:#fffaf3;
+    border-radius:25px;
+    overflow:hidden;
+  
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  
+    transition:.5s;
+  }
+  
+  .game-card:hover{
+    transform:translateY(-12px);
+  }
+  
+  /* IMAGE */
+  
+  .game-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+  
+    transition:.6s;
+  }
+  
+  .game-card:hover img{
+    transform:scale(1.08);
+  }
+  
+  /* CONTENT */
+  
+  .game-content{
+    padding:25px;
+  }
+  
+  .game-content h3{
+    color:#5e3d2c;
+    font-size:1.5rem;
+    margin-bottom:12px;
+  
+    font-family:'Playfair Display',serif;
+  }
+  
+  .game-content p{
+    color:#7a6758;
+    line-height:1.7;
+    margin-bottom:20px;
+  }
+  
+  /* BUTTON */
+  
+  .game-content a{
+    display:inline-block;
+  
+    padding:12px 28px;
+  
+    background:#8b5e3c;
+    color:white;
+  
+    text-decoration:none;
+  
+    border-radius:50px;
+  
+    transition:.4s;
+  }
+  
+  .game-content a:hover{
+    background:#c89b6d;
+    transform:translateY(-3px);
+  }
+  
+  /* RESPONSIVE */
+  
+  @media(max-width:768px){
+  
+    .section-heading h2{
+      font-size:2.2rem;
+    }
+  
+  }
+
+  /* =========================
+        style.css
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+  
+  :root{
+  
+    --bg:#f8f3eb;
+    --soft:#efe3d3;
+  
+    --card:#fffaf3;
+  
+    --brown:#8b5e3c;
+    --dark:#5e3d2c;
+  
+    --gold:#c89b6d;
+  
+    --text:#3e2a1f;
+    --light:#7a6758;
+  }
+  
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  
+  
+  
+  /* NAVBAR */
+  
+  .navbar{
+  
+    width:100%;
+  
+    padding:20px 8%;
+  
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  
+    position:fixed;
+    top:0;
+  
+    z-index:1000;
+  
+    background:rgba(255,255,255,0.5);
+  
+    backdrop-filter:blur(12px);
+  }
+  
+  .logo{
+    font-size:2rem;
+    font-weight:700;
+  
+    color:var(--dark);
+  
+    font-family:'Playfair Display',serif;
+  }
+  
+  .nav-links{
+    display:flex;
+    gap:35px;
+  
+    list-style:none;
+  }
+  
+  .nav-links a{
+  
+    text-decoration:none;
+  
+    color:var(--dark);
+  
+    font-weight:500;
+  
+    transition:.4s;
+  }
+  
+  .nav-links a:hover{
+    color:var(--gold);
+  }
+  
+  
+  
+  /* HERO */
+  
+  .page-hero{
+  
+    height:50vh;
+  
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  
+    background:
+    linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+    url('../images/kids-bg.jpg');
+  
+    background-size:cover;
+    background-position:center;
+  }
+  
+  .hero-text{
+    text-align:center;
+    color:white;
+  }
+  
+  .hero-text h1{
+  
+    font-size:4rem;
+  
+    font-family:'Playfair Display',serif;
+  }
+  
+  .hero-text p{
+    margin-top:15px;
+    font-size:1.1rem;
+  }
+  
+  
+  
+  /* SECTION */
+  
+  .games-section{
+    padding:100px 8%;
+  }
+  
+  .section-heading{
+    text-align:center;
+    margin-bottom:60px;
+  }
+  
+  .section-heading h2{
+  
+    font-size:3rem;
+  
+    color:var(--dark);
+  
+    font-family:'Playfair Display',serif;
+  }
+  
+  .section-heading p{
+    margin-top:10px;
+    color:var(--light);
+  }
+  
+  
+  
+  /* GRID */
+  
+  .games-grid{
+  
+    display:grid;
+  
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+  
+    gap:35px;
+  }
+  
+  
+  
+  /* CARD */
+  
+  .game-card{
+  
+    background:var(--card);
+  
+    border-radius:25px;
+  
+    overflow:hidden;
+  
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  
+    transition:.5s;
+  }
+  
+  .game-card:hover{
+    transform:translateY(-10px);
+  }
+  
+  
+  
+  /* IMAGE */
+  
+  .game-card img{
+  
+    width:100%;
+    height:280px;
+  
+    object-fit:cover;
+  
+    transition:.6s;
+  }
+  
+  .game-card:hover img{
+    transform:scale(1.08);
+  }
+  
+  
+  
+  /* CONTENT */
+  
+  .game-content{
+    padding:25px;
+  }
+  
+  .game-content h3{
+  
+    font-size:1.6rem;
+  
+    color:var(--dark);
+  
+    margin-bottom:10px;
+  
+    font-family:'Playfair Display',serif;
+  }
+  
+  .game-content p{
+  
+    color:var(--light);
+  
+    line-height:1.7;
+  
+    margin-bottom:20px;
+  }
+  
+  
+  
+  /* BUTTON */
+  
+  .game-content a{
+  
+    display:inline-block;
+  
+    padding:12px 28px;
+  
+    background:var(--brown);
+  
+    color:white;
+  
+    text-decoration:none;
+  
+    border-radius:50px;
+  
+    transition:.4s;
+  }
+  
+  .game-content a:hover{
+  
+    background:var(--gold);
+  
+    transform:translateY(-3px);
+  }
+  
+  
+  
+  /* RESPONSIVE */
+  
+  @media(max-width:768px){
+  
+    .nav-links{
+      display:none;
+    }
+  
+    .hero-text h1{
+      font-size:2.5rem;
+    }
+  
+    .section-heading h2{
+      font-size:2rem;
+    }
+  
+  }
